@@ -1,5 +1,3 @@
-Welcome to the Stray Photons wiki!
-
 # Getting Started with Stray Photons
 
 ## Building Stray Photons
