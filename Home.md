@@ -121,18 +121,11 @@ For both executables, the startup order is as follows:
 
 A number of pre-defined launch configurations are available through the provided VSCode debugger launch.json.
 
-### Default Input Bindings
-System Bindings
-| Key          | Command Value                                         |
-|--------------|-------------------------------------------------------|
-| Backtick (`) | Toggle Console                                        |
-| F1           | Toggle Editor (Inspects entity under crosshair)       |
-| F2           | Open Tracy Profiler (only first instance can connect) |
-| F5           | Reload current scene, preserving player position      |
-| F6           | Reload current scene and reload player                |
-| F7           | Reload Vulkan shaders                                 |
+### Default Input Bindings<table>
 
-In-Game Bindings
+<tr><th>In-Game Bindings</th><th>System Bindings</th></tr>
+<tr><td>
+
 | Key           | Player Action         |
 |---------------|-----------------------|
 | Escape        | Open Menu, Back       |
@@ -149,6 +142,19 @@ In-Game Bindings
 | P             | Place/Grab Flashlight |
 | V             | Toggle Noclip         |
 | Q             | Toggle Editor Tray    |
+
+</td><td>
+
+| Key          | Command Value                                         |
+|--------------|-------------------------------------------------------|
+| Backtick (`) | Toggle Console                                        |
+| F1           | Toggle Editor (Inspects entity under crosshair)       |
+| F2           | Open Tracy Profiler (only first instance can connect) |
+| F5           | Reload current scene, preserving player position      |
+| F6           | Reload current scene and reload player                |
+| F7           | Reload Vulkan shaders                                 |
+
+</td></tr> </table>
 
 ### Loading Scenes
 
