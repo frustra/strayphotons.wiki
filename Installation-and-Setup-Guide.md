@@ -130,7 +130,7 @@ See [Loading Scenes and Navigating the World](https://github.com/frustra/strayph
 
 | Key           | Player Action         |
 |---------------|-----------------------|
-| Escape        | Open Menu, Back       |
+| Escape        | Open Pause Menu, Back |
 | W             | Move Forward          |
 | D             | Move Right            |
 | A             | Move Left             |
