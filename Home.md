@@ -119,4 +119,4 @@ For both executables, the startup order is as follows:
 1. If in test mode, commands from `script-file` are queued in the console
 1. If a `--map` is provided, that scene is loaded, else the `menu` scene is loaded.
 
-A number of pee-defined launch configurations are available through the provided VSCode debugger launch.json.
+A number of pre-defined launch configurations are available through the provided VSCode debugger launch.json.
