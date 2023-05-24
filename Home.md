@@ -76,3 +76,21 @@ The project can then be built by running Ninja build:
 ```
 ~/dev/strayphotons/build$ ninja
 ```
+
+## Running Stray Photons
+
+The project will generate a number of executables, however in this guide we are only concerned with `sp-vk` (or `sp-vk.exe`):
+```
+Usage:
+  sp-vk [OPTION...]
+
+  -h, --help                    Display help
+  -m, --map arg                 Initial scene to load
+      --size width height       Initial window size
+      --no-vr                   Disable automatic XR/VR system loading
+      --headless                Disable window creation and graphics initialization
+      --with-validation-layers  Enable Vulkan validation layers
+  -c, --command arg             Run a console command on init
+```
+
+A number of pee-defined launch configurations are available through the provided VSCode debugger launch.json.
