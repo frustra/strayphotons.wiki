@@ -120,3 +120,4 @@ For both executables, the startup order is as follows:
 1. If a `--map` is provided, that scene is loaded, else the `menu` scene is loaded.
 
 A number of pre-defined launch configurations are available through the provided VSCode debugger launch.json.
+
