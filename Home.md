@@ -79,8 +79,10 @@ The project can then be built by running Ninja build:
 
 ## Running Stray Photons
 
-The project will generate a number of executables, however in this guide we are only concerned with `sp-vk` (or `sp-vk.exe`):
+The project will generate a number of executables, however in this guide we are only concerned with `sp-vk` and `sp-test`:
 ```
+Stray Photons Game Engine
+
 Usage:
   sp-vk [OPTION...]
 
@@ -92,5 +94,29 @@ Usage:
       --with-validation-layers  Enable Vulkan validation layers
   -c, --command arg             Run a console command on init
 ```
+
+`sp-test` is a special test environment variant of `sp-vk` that runs windowless, and accepts a script file as input.
+In the test environment, all threads run in lock-step, and are required to be manually advanced by running `stepgraphics [count]`, `stepphysics [count]`, and `steplogic [count]` commands.
+The input script file contains a list of console commands to be run, and execution will stop when the console execution queue is empty.
+```
+Stray Photons Game Engine Test Environment
+
+Usage:
+  sp-test [OPTION...] <script-file>
+
+  -h, --help                    Display help
+      --size width height       Initial window size
+      --headless                Disable window creation and graphics initialization
+      --with-validation-layers  Enable Vulkan validation layers
+  -c, --command arg             Run a console command on init
+```
+
+For both executables, the startup order is as follows:
+1. `--command` commands are executed
+1. If not `--headless`, Graphics is initialized using `--size` or 1080p by default
+1. If not `--no-vr`, the XR Runtime is loaded
+1. The `player` and `bindings` scenes are loaded
+1. If in test mode, commands from `script-file` are queued in the console
+1. If a `--map` is provided, that scene is loaded, else the `menu` scene is loaded.
 
 A number of pee-defined launch configurations are available through the provided VSCode debugger launch.json.
