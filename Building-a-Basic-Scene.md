@@ -22,10 +22,14 @@ We can fix both of these by adding some entities to the scene. For our example, 
 1. Entities are defined by combining a set of components together. For the spawn point, we only need a `name` and a `transform`:
    ```json
    {
-       "name": "global:spawn",
-       "transform": {
-           "translate": [0, 0, 0]
-       }
+       "entities": [
+          {
+              "name": "global:spawn",
+              "transform": {
+                  "translate": [0, 0, 0]
+              }
+          }
+       ]
    }
    ```
 
