@@ -20,7 +20,8 @@ Relative names specified in a template take the form:
 
 The special `scoperoot` alias can also be used inside a template to reference the parent entity.
 
-### `animation` Component
+### `transform` Component
+
 ### `event_bindings` Component
 ### `event_input` Component
 ### `scene_connection` Component
@@ -28,7 +29,6 @@ The special `scoperoot` alias can also be used inside a template to reference th
 ### `signal_bindings` Component
 ### `signal_output` Component
 ### `sound` Component
-### `transform` Component
 
 ## Rendering Components
 
@@ -44,6 +44,57 @@ The special `scoperoot` alias can also be used inside a template to reference th
 ### `xr_view` Component
 
 ## Physics Components
+
+### `animation` Component
+
+| `animation` Field | Type                           | Default Value |
+|-------------------|--------------------------------|---------------|
+| **states**        | vector&lt;`AnimationState`&gt; | []            |
+| **interpolation** | "Step", "Linear", or "Cubic"   | "Linear"      |
+| **cubic_tension** | float                          | 0.5           |
+
+---
+
+| `AnimationState` Field  | Type   | Default Value | Description |
+|-------------------------|--------|---------------|-------------|
+| **delay**               | double | 0.0           | Time to move to this state from any other state |
+| **translate**           | vec3   | [0, 0, 0]     | A new position to override this entity's `transform` |
+| **scale**               | vec3   | *none*        | A new scale to override this entity's `transform` |
+| **translate_tangent**   | vec3   | [0, 0, 0]     | Cubic interpolation tangent for **translate** |
+| **scale_tangent**       | vec3   | [0, 0, 0]     | Cubic interpolation tangent for **scale** |
+
+---
+
+Animations control the position of an entity by moving it between a set of animation states. Animation updates happen in the physics thread before each simulation step. Animations also override the original
+
+Animations read and write two signal values:
+1. **animation_state** - The current state index represented as a double from `0.0` to `N-1.0`.  
+    A state value of `0.5` represents a state half way between states 0 and 1 based on transition time.
+2. **animation_target** - The target state index. The entity will always animate towards this state.
+
+The animation is running any time these values are different, and paused when they are equal.
+
+An example of a 3-state linear animation might look like this:
+```json
+"animation": {
+    "states": [
+        {
+            "delay": 0.5,
+            "translate": [0, 0, 0]
+        },
+        {
+            "delay": 0.5,
+            "translate": [0, 1, 0]
+        },
+        {
+            "delay": 0.5,
+            "translate": [0, 0, 1]
+        }
+    ]
+}
+```
+
+When moving from state `2.0` to state `0.0`, the animation will follow the path through state `1.0`, rather than moving directly to the target position. The `animation_state` signal can however be manually controlled to teleport the animation to a specific state.
 
 ### `character_controller` Component
 ### `laser_emitter` Component
