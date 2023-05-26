@@ -224,3 +224,5 @@ Entities can be attached in a couple ways:
    The blue cube should now be able to slide back and forth along the X axis of the cardboard box (the tape line), and stop when it hits the red cube.
 
    ![hello_world4](https://github.com/frustra/strayphotons/assets/1594638/09828843-110a-4963-b070-e0e734d7cb11)
+
+   Note how the `interactive-box` entity can be picked up via the red cube, but not the blue cube, since they are different physics actors.
