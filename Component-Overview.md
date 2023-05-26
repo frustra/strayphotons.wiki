@@ -2,9 +2,9 @@ Entities are defined by combining a variety of components. These components defi
 
 Component definitions can be found in the [src/core/ecs/components/ Directory](https://github.com/frustra/strayphotons/tree/master/src/core/ecs/components)
 
-## General Components
+# General Components
 
-### `name` Component
+## `name` Component
 
 This component is required by all entities. While names are optional when defining an entity, an auto-generated name will be filled in if necessary so that the entity can be referenced.
 
@@ -20,19 +20,19 @@ Relative names specified in a template take the form:
 
 The special `scoperoot` alias can also be used inside a template to reference the parent entity.
 
-### `transform` Component
+## `transform` Component
 
-### `event_bindings` Component
-### `event_input` Component
-### `scene_connection` Component
-### `script` Component
-### `signal_bindings` Component
-### `signal_output` Component
-### `sound` Component
+## `event_bindings` Component
+## `event_input` Component
+## `scene_connection` Component
+## `script` Component
+## `signal_bindings` Component
+## `signal_output` Component
+## `sound` Component
 
-## Rendering Components
+# Rendering Components
 
-### `renderable` Component
+## `renderable` Component
 
 | `renderable` Field              | Type   | Default Value | Description |
 |---------------------------------|--------|---------------|-------------|
@@ -43,8 +43,6 @@ The special `scoperoot` alias can also be used inside a template to reference th
 | **color_override**              | vec4   | *none*        | Override the mesh's texture to a flat RGBA color |
 | **metallic_roughness_override** | vec2   | *none*        | Override the mesh's metallic and roughness material properties |
 
----
-
 Models are loaded from the `assets/models/` folder. `.glb` and `.gltf` are supported,
 and models can be loaded from either `assets/models/<model_name>.gltf` or `assets/models/<model_name>/model_name.gltf`.
 
@@ -52,19 +50,19 @@ Note for GLTF models with multiple meshes:
 It is usually preferred to load the model using the `gltf` prefab script to automatically generate the correct transform tree and entity structure.
 See the definition here: https://github.com/frustra/strayphotons/blob/master/src/scripts/prefabs/GltfPrefab.cc
 
-### `gui` Component
-### `laser_line` Component
-### `light_sensor` Component
-### `light` Component
-### `optic` Component
-### `screen` Component
-### `view` Component
-### `voxel_area` Component
-### `xr_view` Component
+## `gui` Component
+## `laser_line` Component
+## `light_sensor` Component
+## `light` Component
+## `optic` Component
+## `screen` Component
+## `view` Component
+## `voxel_area` Component
+## `xr_view` Component
 
-## Physics Components
+# Physics Components
 
-### `physics` Component
+## `physics` Component
 
 | `Physics` Field          | Type                           | Default Value |
 |--------------------------|--------------------------------|---------------|
@@ -79,8 +77,7 @@ See the definition here: https://github.com/frustra/strayphotons/blob/master/src
 | **contact_report_force** | float                          | -1.0          |
 | **force**                | vec3                           | [0, 0, 0]     |
 
----
-
+### `PhysicsShape` Type
 Most physics shapes correlate with the underlying [PhysX Geometry Shapes](https://gameworksdocs.nvidia.com/PhysX/4.1/documentation/physxguide/Manual/Geometry.html).
 The diagrams provided in the PhysX docs may be helpful in visualizing collisions.
 
@@ -98,29 +95,15 @@ The diagrams provided in the PhysX docs may be helpful in visualizing collisions
 | **dynamic_friction** | float       | 0.5             | A scalar >= 0.0 for this shape's material dynamic friction |
 | **restitution**      | float       | 0.0             | A scalar 0.0 - 1.0 representing the percentage energy absorbed on impact |
 
----
+## `physics_joints` Component
 
-### `physics_joints` Component
-
-### `animation` Component
+## `animation` Component
 
 | `animation` Field | Type                           | Default Value |
 |-------------------|--------------------------------|---------------|
 | **states**        | vector&lt;`AnimationState`&gt; | []            |
 | **interpolation** | "Step", "Linear", or "Cubic"   | "Linear"      |
 | **cubic_tension** | float                          | 0.5           |
-
----
-
-| `AnimationState` Field  | Type   | Default Value | Description |
-|-------------------------|--------|---------------|-------------|
-| **delay**               | double | 0.0           | Time to move to this state from any other state |
-| **translate**           | vec3   | [0, 0, 0]     | A new position to override this entity's `transform` |
-| **scale**               | vec3   | *none*        | A new scale to override this entity's `transform` |
-| **translate_tangent**   | vec3   | [0, 0, 0]     | Cubic interpolation tangent for **translate** |
-| **scale_tangent**       | vec3   | [0, 0, 0]     | Cubic interpolation tangent for **scale** |
-
----
 
 Animations control the position of an entity by moving it between a set of animation states. Animation updates happen in the physics thread before each simulation step. Animations also override the original
 
@@ -130,6 +113,18 @@ Animations read and write two signal values:
 2. **animation_target** - The target state index. The entity will always animate towards this state.
 
 The animation is running any time these values are different, and paused when they are equal.
+
+### `AnimationState` Type
+
+| `AnimationState` Field | Type   | Default Value | Description |
+|------------------------|--------|---------------|-------------|
+| **delay**              | double | 0.0           | Time to move to this state from any other state |
+| **translate**          | vec3   | [0, 0, 0]     | A new position to override this entity's `transform` |
+| **scale**              | vec3   | *none*        | A new scale to override this entity's `transform` |
+| **translate_tangent**  | vec3   | [0, 0, 0]     | Cubic interpolation tangent for **translate** |
+| **scale_tangent**      | vec3   | [0, 0, 0]     | Cubic interpolation tangent for **scale** |
+
+---
 
 An example of a 3-state linear animation might look like this:
 ```json
@@ -153,25 +148,25 @@ An example of a 3-state linear animation might look like this:
 
 When moving from state `2.0` to state `0.0`, the animation will follow the path through state `1.0`, rather than moving directly to the target position. The `animation_state` signal can however be manually controlled to teleport the animation to a specific state.
 
-### `character_controller` Component
-### `laser_emitter` Component
-### `laser_sensor` Component
-### `physics_query` Component
-### `trigger_area` Component
-### `trigger_group` Component
+## `character_controller` Component
+## `laser_emitter` Component
+## `laser_sensor` Component
+## `physics_query` Component
+## `trigger_area` Component
+## `trigger_group` Component
 
-## Internal Components
+# Internal Components
 
-### SceneInfo Component
+## SceneInfo Component
 
-### SceneProperties Component
+## SceneProperties Component
 
-## Global Components
+# Global Components
 
 Global Components are not attached to a specific entity, and instead there can be up to 1 global instance of each global component.
 
-### ActiveScene Component
+## ActiveScene Component
 
-### FocusLock Component
+## FocusLock Component
 
-### Signals Component
+## Signals Component
