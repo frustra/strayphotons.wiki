@@ -43,6 +43,8 @@ The special `scoperoot` alias can also be used inside a template to reference th
 | **color_override**              | vec4   | *none*        | Override the mesh's texture to a flat RGBA color |
 | **metallic_roughness_override** | vec2   | *none*        | Override the mesh's metallic and roughness material properties |
 
+---
+
 Models are loaded from the `assets/models/` folder. `.glb` and `.gltf` are supported,
 and models can be loaded from either `assets/models/<model_name>.gltf` or `assets/models/<model_name>/model_name.gltf`.
 
@@ -61,6 +63,44 @@ See the definition here: https://github.com/frustra/strayphotons/blob/master/src
 ### `xr_view` Component
 
 ## Physics Components
+
+### `physics` Component
+
+| `Physics` Field          | Type                           | Default Value |
+|--------------------------|--------------------------------|---------------|
+| **shapes**               | vector&lt;`PhysicsShape`&gt;   | []            |
+| **group**                | "NoClip", "World", "Interactive", "HeldObject", "Player", "PlayerLeftHand", "PlayerRightHand", "UserInterface" | "World" |
+| **type**                 | "Static", "Dynamic", "Kinematic", "SubActor" | "Dynamic" |
+| **parent_actor**         | EntityRef                      | *none*        |
+| **mass**                 | float                          | 0.0           |
+| **density**              | float                          | 1000.0        |
+| **angular_damping**      | float                          | 0.05          |
+| **linear_damping**       | float                          | 0.0           |
+| **contact_report_force** | float                          | -1.0          |
+| **force**                | vec3                           | [0, 0, 0]     |
+
+---
+
+Most physics shapes correlate with the underlying [PhysX Geometry Shapes](https://gameworksdocs.nvidia.com/PhysX/4.1/documentation/physxguide/Manual/Geometry.html).
+The diagrams provided in the PhysX docs may be helpful in visualizing collisions.
+
+**Note:** Only one of `model`, `plane`, `capsule`, `sphere`, or `box` may be specified per shape.
+
+| `PhysicsShape` Field | Type        | Default Value   | Description |
+|----------------------|-------------|-----------------|-------------|
+| **model**            | ConvexMesh  | *none*          | Name of the GLTF cooked physics collisions to load |
+| **plane**            | Plane       | N/A             | Planes face the +X axis relative to the actor |
+| **capsule**          | Capsule     | { "radius": 0.5, "height": 1.0 } | A capsule's total length along the X axis will be equal to `height + radius * 2` |
+| **sphere**           | float       | 1.0             | Spheres are defined by their radius |
+| **box**              | vec3        | [1.0, 1.0, 1.0] | Boxes define their dimensions by specifying the total length along the X, Y, and X axes relative to the actor |
+| **transform**        | `Transform` | *none*          | See [`transform` Component](#transform-component) |
+| **static_friction**  | float       | 0.6             | A scalar >= 0.0 for this shape's material static friction |
+| **dynamic_friction** | float       | 0.5             | A scalar >= 0.0 for this shape's material dynamic friction |
+| **restitution**      | float       | 0.0             | A scalar 0.0 - 1.0 representing the percentage energy absorbed on impact |
+
+---
+
+### `physics_joints` Component
 
 ### `animation` Component
 
@@ -116,9 +156,6 @@ When moving from state `2.0` to state `0.0`, the animation will follow the path 
 ### `character_controller` Component
 ### `laser_emitter` Component
 ### `laser_sensor` Component
-### `optic` Component (again)
-### `physics` Component
-### `physics_joints` Component
 ### `physics_query` Component
 ### `trigger_area` Component
 ### `trigger_group` Component
