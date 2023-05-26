@@ -32,12 +32,29 @@ The special `scoperoot` alias can also be used inside a template to reference th
 
 ## Rendering Components
 
+### `renderable` Component
+
+| `renderable` Field              | Type   | Default Value | Description |
+|---------------------------------|--------|---------------|-------------|
+| **model**                       | string | *none*        | Name of the GLTF model to display |
+| **mesh_index**                  | size_t | 0             | Index of the mesh within the GLTF model |
+| **visibility**                  | "None", "DirectCamera", "DirectEye", "Transparent", "LightingShadow", "LightingVoxel", "Optics", "OutlineSelection" | "DirectCamera&#124;DirectEye&#124;LightingShadow&#124;LightingVoxel" | Visibility mask for different render passes |
+| **emissive**                    | float  | 0.0           | Emissive multiplier to turn this model into a light source |
+| **color_override**              | vec4   | *none*        | Override the mesh's texture to a flat RGBA color |
+| **metallic_roughness_override** | vec2   | *none*        | Override the mesh's metallic and roughness material properties |
+
+Models are loaded from the `assets/models/` folder. `.glb` and `.gltf` are supported,
+and models can be loaded from either `assets/models/<model_name>.gltf` or `assets/models/<model_name>/model_name.gltf`.
+
+Note for GLTF models with multiple meshes:  
+It is usually preferred to load the model using the `gltf` prefab script to automatically generate the correct transform tree and entity structure.
+See the definition here: https://github.com/frustra/strayphotons/blob/master/src/scripts/prefabs/GltfPrefab.cc
+
 ### `gui` Component
 ### `laser_line` Component
 ### `light_sensor` Component
 ### `light` Component
 ### `optic` Component
-### `renderable` Component
 ### `screen` Component
 ### `view` Component
 ### `voxel_area` Component
