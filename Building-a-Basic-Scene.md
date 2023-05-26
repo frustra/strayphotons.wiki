@@ -225,4 +225,4 @@ Entities can be attached in a couple ways:
 
    ![hello_world4](https://github.com/frustra/strayphotons/assets/1594638/09828843-110a-4963-b070-e0e734d7cb11)
 
-   Note how the `interactive-box` entity can be picked up via the red cube, but not the blue cube, since they are different physics actors.
+   Note how the `hello_world:interactive-box` entity can be picked up via the red cube, but not the blue cube, since they are different physics actors.
