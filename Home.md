@@ -9,6 +9,7 @@ Stray Photons is a high performance sandbox game engine built on top of the [Tec
 - [Installation and Setup Guide](https://github.com/frustra/strayphotons/wiki/Installation-and-Setup-Guide)
 - [Loading Scenes and Navigating the World](https://github.com/frustra/strayphotons/wiki/Loading-Scenes-and-Navigating-the-World)
 - [Building a Basic Scene](https://github.com/frustra/strayphotons/wiki/Building-a-Basic-Scene)
+- [Component Overview](https://github.com/frustra/strayphotons/wiki/Component-Overview)
 
 ## License
 
