@@ -83,6 +83,8 @@ Once these 3 entities have been added to the scene, we can reload it with the F6
 
 The player should spawn on a platform and be able to walk around on it.
 
+![hello_world](https://github.com/frustra/strayphotons/assets/1594638/0b2137d3-68b3-4775-a331-5488bf95f84c)
+
 ### Adding Interactive Objects
 
 Now for a slightly more complex example, let's add a cardboard box that can be picked up by the player:
@@ -120,6 +122,8 @@ The `physics_joints`, `physics_query`, and `event_input` components are all requ
 
 When the object receives a `/interact/grab` event, a physics joint is created between the player and the object, allowing it to be picked up and moved.
 
+![hello_world2](https://github.com/frustra/strayphotons/assets/1594638/0aed357e-dec9-4f8c-92f3-0ee92ab39a58)
+
 ### Attaching Entities Together
 
 Entities can be attached in a couple ways:
@@ -156,6 +160,8 @@ Entities can be attached in a couple ways:
    In this case the parent physics actor is the `hello_world:interactive-box` entity.
 
    With this setup, the red box will act as if it's part of the cardboard box, behaving as a single actor.
+
+   ![hello_world3](https://github.com/frustra/strayphotons/assets/1594638/56949246-78d4-4fba-bc2b-aa6ea1e71660)
 
 2. By joining multiple `physics` objects together using `physics_joints`.
    This can be useful if objects need to be attached and removed dynamically, or more complex joints are needed, such as hinges or sliders.
@@ -212,3 +218,5 @@ Entities can be attached in a couple ways:
    ```
 
    The blue cube should now be able to slide back and forth along the X axis of the cardboard box (the tape line), and stop when it hits the red cube.
+
+   ![hello_world4](https://github.com/frustra/strayphotons/assets/1594638/09828843-110a-4963-b070-e0e734d7cb11)
