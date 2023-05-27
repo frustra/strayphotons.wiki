@@ -22,6 +22,30 @@ The special `scoperoot` alias can also be used inside a template to reference th
 
 ## `transform` Component
 
+| `transform` Field | Type               | Default Value | Description |
+|-------------------|--------------------|---------------|-------------|
+| **parent**        | string             | *none*        | An entity `name` to position this entity relative to. If no parent is specified, it is positioned relative to `[0, 0, 0]` |
+| **translate**     | vec3               | [0, 0, 0]     | The position of the object in 3D space, relative to **parent** or the origin. |
+| **rotate**        | vector&lt;vec4&gt; | []            | A list of rotations to be performed in order. Format: `[angle_degrees, axis_x, axis_y, axis_z]` |
+| **scale**         | vec3               | [1, 1, 1]     | A scale factor to be applied to this entity and all child entities. |
+
+Multiple entities can be used with transforms to create a tree of entities that all move together.
+
+Transforms are combined in the following way:
+> scale -> rotate -> translate ( -> parent transform)
+
+Vector field types can be specified in 2 formats:
+```json
+"rotate": [[90, 1, 0, 0], [-90, 0, 1, 0]]
+```
+or a single combined rotation:
+```json
+"rotate": [120, 1, -1, -1]
+```
+The rotation axis is automatically normalized.
+
+Note: When combinding multiple transformations together with scaling factors, behavior is undefined if the combinations introduce skew. (Scale should be axis-aligned to the model)
+
 ## `event_bindings` Component
 ## `event_input` Component
 ## `scene_connection` Component
