@@ -10,6 +10,7 @@
 | Field Name | Type | Default Value | Description |
 |------------|------|---------------|-------------|
 | **translate** | vec3 | [0, 0, 0] | No description |
+| **rotate** | vec4 (angle_degrees, axis_x, axis_y, axis_z) | [0, 0, 0, 1] | No description |
 | **scale** | vec3 | [1, 1, 1] | No description |
 
 
@@ -17,6 +18,7 @@
 | Field Name | Type | Default Value | Description |
 |------------|------|---------------|-------------|
 | **translate** | vec3 | [0, 0, 0] | No description |
+| **rotate** | vec4 (angle_degrees, axis_x, axis_y, axis_z) | [0, 0, 0, 1] | No description |
 | **scale** | vec3 | [1, 1, 1] | No description |
 | **parent** | `EntityRef` | "" | No description |
 
