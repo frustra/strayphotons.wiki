@@ -129,7 +129,8 @@ The diagrams provided in the PhysX docs may be helpful in visualizing collisions
 | **interpolation** | "Step", "Linear", or "Cubic"   | "Linear"      |
 | **cubic_tension** | float                          | 0.5           |
 
-Animations control the position of an entity by moving it between a set of animation states. Animation updates happen in the physics thread before each simulation step. Animations also override the original
+Animations control the position of an entity by moving it between a set of animation states. Animation updates happen in the physics thread before each simulation step.
+When an animation state is defined, the `transform` position is ignored except for the transform parent, using the pose from the animation.
 
 Animations read and write two signal values:
 1. **animation_state** - The current state index represented as a double from `0.0` to `N-1.0`.  
