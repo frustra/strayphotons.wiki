@@ -122,3 +122,39 @@ For both executables, the startup order is as follows:
 A number of pre-defined launch configurations are available through the provided VSCode debugger launch.json.
 
 See [Loading Scenes and Navigating the World](https://github.com/frustra/strayphotons/wiki/Loading-Scenes-and-Navigating-the-World) for more info on engine usage.
+
+## Default Input Bindings
+
+<table>
+<tr><th>In-Game Bindings</th><th>System Bindings</th></tr>
+<tr><td>
+
+| Key           | Player Action         |
+|---------------|-----------------------|
+| Escape        | Open Pause Menu, Back |
+| W             | Move Forward          |
+| D             | Move Right            |
+| A             | Move Left             |
+| S             | Move Back             |
+| Left Control  | Move Down             |
+| Left Shift    | Sprint                |
+| Space         | Jump                  |
+| E             | Grab Item             |
+| R             | Rotate Interaction    |
+| F             | Toggle Flashlight     |
+| P             | Place/Grab Flashlight |
+| V             | Toggle Noclip         |
+| Q             | Toggle Editor Tray    |
+
+</td><td>
+
+| Key          | Command Value                                         |
+|--------------|-------------------------------------------------------|
+| Backtick (`) | Toggle Console                                        |
+| F1           | Toggle Editor (Inspects entity under crosshair)       |
+| F2           | Open Tracy Profiler (only first instance can connect) |
+| F5           | Reload current scene, preserving player position      |
+| F6           | Reload current scene and reload player                |
+| F7           | Reload Vulkan shaders                                 |
+
+</td></tr> </table>
