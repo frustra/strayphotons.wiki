@@ -163,7 +163,7 @@ Entities can be attached in a couple ways:
    The `SubActor` physics type adds any physics shapes defined on this entity to the parent physics actor based on the `transform` parent.
    In this case the parent physics actor is the `hello_world:interactive-box` entity.
 
-   With this setup, the red box will act as if it's part of the cardboard box, behaving as a single actor.
+   With this setup, the red cube will act as if it's part of the cardboard box, behaving as a single actor.
 
    ![hello_world3](https://github.com/frustra/strayphotons/assets/1594638/56949246-78d4-4fba-bc2b-aa6ea1e71660)
 
