@@ -71,7 +71,7 @@ We can fix both of these by adding some entities to the scene. For our example, 
        },
        "light": {
            "intensity": 100,
-           "spotAngle": 35,
+           "spot_angle": 35,
            "tint": [1, 0.5, 0.5]
        }
    }
